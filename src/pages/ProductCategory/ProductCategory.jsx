@@ -2,7 +2,6 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Home } from 'lucide-react';
 import SEO from '../../components/SEO/SEO';
 import ProductCard from '../../components/ProductCard/ProductCard';
-import CategoryCtaTab from '../../components/CategoryCtaTab/CategoryCtaTab';
 import Reveal from '../../components/Reveal/Reveal';
 import { categories } from '../../data/siteContent';
 import { getProductsByCategory } from '../../data/products';
@@ -86,7 +85,6 @@ function ProductCategory() {
         </div>
       </section>
 
-      <CategoryCtaTab categoryLabel={category.label} />
     </>
   );
 }

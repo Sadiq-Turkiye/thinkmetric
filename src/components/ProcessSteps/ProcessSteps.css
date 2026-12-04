@@ -1,20 +1,20 @@
 .process-steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* marker / title / description rows are shared across columns (subgrid)
+     so every title and paragraph starts at the same height. */
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--space-5);
+  row-gap: 0;
   counter-reset: step;
-}
-
-@media (max-width: 900px) {
-  .process-steps {
-    grid-template-columns: 1fr;
-    gap: var(--space-5);
-  }
-
 }
 
 .process-steps__item {
   position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
   padding-top: var(--space-2);
   min-width: 0;
 }
@@ -33,59 +33,71 @@
   background: var(--tm-off-white);
   position: relative;
   z-index: 1;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .process-steps__item:hover .process-steps__marker {
+    background: var(--tm-forest);
+    color: var(--tm-white);
+  }
 }
 
 .process-steps__line {
   position: absolute;
-  top: 22px;
-  left: 44px;
-  right: -16px;
+  top: calc(var(--space-2) + 22px);
+  left: 52px;
+  right: calc(-1 * var(--space-5) + 8px);
   height: 1.5px;
   background: var(--border-strong);
 }
 
-@media (max-width: 900px) {
+.process-steps__title {
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-bottom: var(--space-2);
+  text-wrap: balance;
+  align-self: start;
+}
+
+.process-steps__desc {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* Tablet / narrow laptop: 2 × 2 grid, no connector lines. */
+@media (max-width: 1100px) {
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto auto 1fr;
+    row-gap: var(--space-5);
+  }
+
+  .process-steps__item {
+    row-gap: 0;
+  }
+
   .process-steps__line {
     display: none;
   }
 }
 
-.process-steps__title {
-  font-size: 1.05rem;
-  margin-bottom: var(--space-2);
-}
-
-/* Keep each title on a single line in the 4-up desktop grid — the longest
-   titles ("Select and configure the technology", "Dependable data for
-   confident decisions") don't fit at the base size within a ~290px column. */
-@media (min-width: 901px) {
-  .process-steps__title {
-    font-size: 0.85rem;
-    white-space: nowrap;
+/* Phone: single column. */
+@media (max-width: 640px) {
+  .process-steps {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: var(--space-5);
   }
-}
 
-.process-steps__desc {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.55;
-  text-align: justify;
-}
+  .process-steps__item {
+    display: block;
+  }
 
-@media (max-width: 900px) {
   .process-steps__desc {
-    width: 100%;
-    font-size: 0.85rem;
-    text-align: justify;
-    text-align-last: left;
-    text-justify: inter-word;
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    overflow-wrap: break-word;
-    word-break: normal;
-    word-spacing: normal;
-    letter-spacing: normal;
-    line-height: 1.6;
+    font-size: 0.88rem;
   }
 }
-

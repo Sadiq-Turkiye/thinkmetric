@@ -1,15 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ArrowRight, Radar, Zap } from 'lucide-react';
+import { Menu, X, ChevronDown, ArrowUpRight, Radar, Zap } from 'lucide-react';
 import { categories } from '../../data/siteContent';
 import { getProductsByCategory } from '../../data/products';
 import './Header.css';
-
-const megaMenuImages = {
-  'remote-power-supply-systems': '/images/remote-power-container.webp',
-  lidars: '/images/lidars-mega-menu.webp',
-};
-const defaultMegaMenuImage = '/images/field-turbine-hills.webp';
 
 // Max rendered height of the header bar (the unscrolled 84px state) — used
 // as the clearance threshold below so the header slides away before it can
@@ -21,7 +15,6 @@ function Header() {
   const [nearBottom, setNearBottom] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState(categories[0].slug);
   const location = useLocation();
   const closeTimer = useRef(null);
   const menuItemRef = useRef(null);
@@ -169,63 +162,46 @@ function Header() {
 
             {megaOpen && (
               <div className="mega-menu" role="menu" onMouseEnter={openMega} onMouseLeave={scheduleClose}>
-                <div className="mega-menu__body">
-                  <div className="mega-menu__sidebar">
-                    {categories.map((cat) => (
-                      <Link
-                        key={cat.slug}
-                        to={`/products/${cat.slug}`}
-                        className={`mega-menu__tab ${activeCategory === cat.slug ? 'is-active' : ''}`}
-                        onMouseEnter={() => setActiveCategory(cat.slug)}
-                        onFocus={() => setActiveCategory(cat.slug)}
-                        role="menuitem"
-                      >
-                        {cat.shortLabel}
-                      </Link>
-                    ))}
-                  </div>
+                <div className="mega-menu__top">
+                  <span className="mega-menu__eyebrow">Product categories</span>
+                  <Link to="/products" className="mega-menu__all" role="menuitem">
+                    View all technologies <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
 
+                <div className="mega-menu__grid">
                   {categories.map((cat) => {
-                    if (cat.slug !== activeCategory) return null;
                     const catProducts = getProductsByCategory(cat.slug);
-                    const mid = Math.ceil(catProducts.length / 2);
-                    const columns = [catProducts.slice(0, mid), catProducts.slice(mid)];
-
+                    // Wide categories get more sub-columns so rows stay short.
+                    const cols = catProducts.length > 6 ? 4 : 2;
                     return (
-                      <div className="mega-menu__panel" key={cat.slug}>
+                      <div
+                        className="mega-menu__category"
+                        key={cat.slug}
+                        style={{ '--mega-cols': cols, flexGrow: cols }}
+                      >
+                        <Link to={`/products/${cat.slug}`} className="mega-menu__category-title" role="menuitem">
+                          {cat.shortLabel}
+                        </Link>
                         {catProducts.length > 0 ? (
-                          <div className="mega-menu__columns">
-                            {columns.map((col, i) => (
-                              <ul className="mega-menu__list" key={i}>
-                                {col.map((p) => (
-                                  <li key={p.slug}>
-                                    <Link to={`/products/detail/${p.slug}`} className="mega-menu__product" role="menuitem">
-                                      <span className="mega-menu__bullet" aria-hidden="true" />
-                                      <span>{p.modelName}</span>
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
+                          <ul className="mega-menu__products">
+                            {catProducts.map((p) => (
+                              <li key={p.slug}>
+                                <Link to={`/products/detail/${p.slug}`} className="mega-menu__product" role="menuitem">
+                                  {p.modelName}
+                                </Link>
+                              </li>
                             ))}
-                          </div>
+                          </ul>
                         ) : (
-                          <div className="mega-menu__empty">
-                            <p>{cat.description}</p>
-                            <Link to={`/products/${cat.slug}`} className="mega-menu__empty-link" role="menuitem">
-                              View category <ArrowRight size={14} aria-hidden="true" />
-                            </Link>
-                          </div>
+                          <p className="mega-menu__empty">{cat.description}</p>
                         )}
+                        <Link to={`/products/${cat.slug}`} className="mega-menu__category-link" role="menuitem">
+                          View {cat.shortLabel} <ArrowUpRight size={15} aria-hidden="true" />
+                        </Link>
                       </div>
                     );
                   })}
-
-                  <div
-                    className={`mega-menu__media ${activeCategory === 'lidars' ? 'mega-menu__media--contain' : ''}`}
-                    aria-hidden="true"
-                  >
-                    <img src={megaMenuImages[activeCategory] || defaultMegaMenuImage} alt="" />
-                  </div>
                 </div>
               </div>
             )}

@@ -1,6 +1,5 @@
 import SEO from '../../components/SEO/SEO';
 import ProductCatalog from '../../components/ProductCatalog/ProductCatalog';
-import CategoryCtaTab from '../../components/CategoryCtaTab/CategoryCtaTab';
 import Reveal from '../../components/Reveal/Reveal';
 import { pageSeo } from '../../data/siteContent';
 import './Products.css';
@@ -24,7 +23,6 @@ function Products() {
         </div>
       </section>
 
-      <CategoryCtaTab categoryLabel="Products & Services" />
     </>
   );
 }

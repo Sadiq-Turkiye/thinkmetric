@@ -16,7 +16,6 @@
     "sitemap:check": "node scripts/generate-sitemap.mjs --check"
   },
   "dependencies": {
-    "leaflet": "^1.9.4",
     "lucide-react": "^1.26.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",

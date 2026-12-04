@@ -100,14 +100,14 @@
 }
 
 .about-hero .page-hero__lede,
-.about-body__text p,
-.about-principle p {
+.about-body__text p {
   width: 100%;
   text-align: justify;
   text-align-last: left;
   text-justify: inter-word;
-  -webkit-hyphens: none;
-  hyphens: none;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  text-wrap: pretty;
   overflow-wrap: normal;
   word-break: normal;
 }
@@ -141,14 +141,9 @@
 
 .about-principles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
-}
-
-.about-principle {
-  min-width: 0;
-  height: 100%;
+  margin-top: var(--space-5);
 }
 
 @media (max-width: 860px) {
@@ -157,26 +152,96 @@
   }
 }
 
+/* Reveal wrapper must stretch so all cards share the row height. */
+.about-principles > * {
+  display: flex;
+}
+
 .about-principle {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: var(--space-4);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  background: var(--tm-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .about-principle:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--tm-moss);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-principle {
+    transition: none;
+  }
+
+  .about-principle:hover {
+    transform: none;
+  }
+}
+
+/* Icon · title · number on one row; the title takes the free space so the
+   number always sits flush right. */
+.about-principle__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.about-principle__head h3 {
+  flex: 1;
+  min-width: 0;
+}
+
+.about-principle__number {
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+
+.about-principle__icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tm-forest);
+  color: var(--tm-white);
 }
 
 .about-principle__number {
   color: var(--tm-moss);
-  display: block;
-  margin-bottom: var(--space-3);
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0.55;
 }
 
 .about-principle h3 {
   color: var(--text-primary);
-  margin-bottom: var(--space-2);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .about-principle p {
   color: var(--text-secondary);
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  text-align: left;
+  hyphens: manual;
+  text-wrap: pretty;
 }
 
 .about-body__text h2,
@@ -243,8 +308,15 @@
     letter-spacing: normal;
   }
 
-  .about-body__text p,
+  .about-principle {
+    padding: var(--space-4);
+  }
+
   .about-principle p {
+    font-size: 0.9rem;
+  }
+
+  .about-body__text p {
     width: 100%;
     max-width: none;
     text-align: justify;

@@ -37,24 +37,35 @@ const REMOTE_POWER_OPTIONAL_EXTRAS = [
 const raw = [
   // ---- Power Solutions ----
   {
-    slug: 'tm-hd-10000c',
-    modelName: 'TM-HD-10000C',
-    productType: 'Heavy Duty Hybrid Diesel Power System',
+    slug: 'tm-mhg-3500',
+    modelName: 'TM-MHG-3500',
+    productType: 'Methanol-to-Hydrogen Power Generator',
     category: CATEGORY.REMOTE_POWER,
     summary:
-      "The TM-HD-10000C is a  hybrid diesel power supply system engineered to deliver continuous, autonomous power for remote monitoring stations operating in demanding environments. Combining dual diesel generators, a lithium battery bank, intelligent power management, and remote monitoring within a fully insulated container, its redundant architecture ensures uninterrupted operation even if one generator becomes unavailable  while intelligent battery management minimizes generator runtime, fuel consumption, and maintenance requirements.",
+      'The TM-MHG-3500 is a methanol-to-hydrogen power generator built for remote, unattended sites such as off-grid telecom base stations. It runs on a 50wt% methanol-water solution that is stored and transported at ambient temperature and pressure; hydrogen is reformed on demand and consumed immediately, so there are no hydrogen tanks inside or outside the system, and it operates below 200 kPa. A proton exchange membrane (PEM) fuel cell converts that hydrogen into 3.5 kW of 48 VDC power with near-silent operation, emitting only water and carbon dioxide. Designed for 24/7 operation all year round, it needs only minor maintenance every three months, offering a quieter, cleaner, and lower-cost alternative to diesel generators.',
     features: [
-      'High capacity 48 V lithium battery storage',
-      '1,000 L double wall integrated fuel tank',
-      'Dual 10 kW diesel generators for high system redundancy',
-      'Remote web based monitoring and system diagnostics',
-      'Intelligent automatic generator control and battery charging',
-
+      '3.5 kW rated DC output at 48 VDC, with optional inverter to 220 VAC',
+      'On-demand hydrogen from methanol-water fuel, with no hydrogen storage and operating pressure below 200 kPa',
+      'Electrical efficiency above 40%, and over 80% overall efficiency in combined heat and power (CHP) use',
+      'Ultra-quiet operation below 60 dB at 1 m, with only CO₂ and H₂O emitted',
+      '24/7 operation 365 days a year, with minor maintenance every 3 months and a service life above 40,000 hours',
+      'Cloud platform for device management, centralized monitoring, data analytics, and video surveillance',
     ],
-    applications: REMOTE_POWER_APPLICATIONS,
-    optionalExtras: REMOTE_POWER_OPTIONAL_EXTRAS,
+    applications: [
+      'Telecom Base Stations',
+      'Temporary & Emergency Power',
+      'Remote Accommodation & Cabins',
+      'Remote Clinics & Schools',
+    ],
+    optionalExtras: [
+      'Battery energy storage from 10 to 20 kWh',
+      'Solar PV integration from 4 to 8 kW',
+      'Wind power integration from 3 to 5 kW',
+      'External methanol fuel tank from 2,000 to 6,000 L, for refueling every 4 to 12 months',
+      'Inverter to 220 VAC for AC loads',
+    ],
     contentStatus: 'documented',
-    image: '/images/products/tm-hd-10000c.webp',
+    image: '/images/products/tm-mhg-3500.webp',
   },
   {
     slug: 'tm-hd-6000c',
@@ -92,7 +103,37 @@ const raw = [
     applications: REMOTE_POWER_APPLICATIONS,
     optionalExtras: REMOTE_POWER_OPTIONAL_EXTRAS,
     contentStatus: 'documented',
-    image: '/images/products/tm-hd-6000c.webp',
+    image: '/images/products/tm-mfc-375a.webp',
+  },
+  {
+    slug: 'tm-mfc-3500',
+    modelName: 'TM-MFC-3500',
+    productType: 'Methanol-to-Hydrogen Fuel Cell Power System',
+    category: CATEGORY.REMOTE_POWER,
+    summary:
+      'The TM-MFC-3500 is an advanced methanol-to-hydrogen fuel cell power system engineered to deliver continuous, autonomous power for remote monitoring stations and off-grid infrastructure. Combining integrated methanol reforming, proton exchange membrane (PEM) fuel cell technology, intelligent power management, and remote monitoring, the system generates hydrogen on demand without requiring hydrogen storage tanks. Its high electrical efficiency and ultra-quiet operation reduce maintenance requirements and operating costs while providing a reliable, cleaner alternative to conventional diesel generators.',
+    features: [
+      '3.5 kW rated power output with 48 VDC supply',
+      'On-demand hydrogen generation from methanol-water solution',
+      'Electrical power generation efficiency exceeding 40%',
+      'Ultra-quiet operation below 60 dB at 1 meter',
+      'Extended service life exceeding 40,000 operating hours',
+      'Remote cloud-based monitoring and intelligent power management',
+    ],
+    applications: [
+      'Remote Meteorological Systems',
+      'Telecommunications Infrastructure',
+      'Off-Grid Power Supply',
+      'Emergency Power Systems',
+    ],
+    optionalExtras: [
+      'Battery energy storage system',
+      'Solar PV and wind energy hybrid integration',
+      'External methanol fuel tank from 2,000 to 6,000 L',
+      '220 VAC inverter for AC power applications',
+    ],
+    contentStatus: 'documented',
+    image: '/images/products/tm-mfc-3500.webp',
   },
 
   // ---- Wind Measurement — LiDAR ----

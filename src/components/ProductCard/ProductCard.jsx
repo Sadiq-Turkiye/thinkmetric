@@ -4,7 +4,7 @@ import { categoryIcons } from '../IconMark/categoryIcons';
 import { categories } from '../../data/siteContent';
 import './ProductCard.css';
 
-const raisedImageProducts = new Set(['tm-mfc-375a', 'tm-hd-6000c', 'tm-hd-10000c']);
+const raisedImageProducts = new Set(['tm-mfc-375a', 'tm-mfc-3500', 'tm-hd-6000c', 'tm-mhg-3500']);
 
 function ProductCard({ product }) {
   const category = categories.find((c) => c.slug === product.categorySlug);

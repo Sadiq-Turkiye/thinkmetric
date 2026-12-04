@@ -30,7 +30,8 @@
 @media (max-width: 640px) {
   .hero-media__video,
   .hero-media__poster {
-    object-position: 62% 42%;
+    /* Bias right so the large turbine and its full rotor stay in frame. */
+    object-position: 95% 42%;
   }
 
   .hero-media__gradient {

@@ -44,8 +44,8 @@ public/            Static images, video, SEO, and hosting files
 ```
 
 Pages are loaded with `React.lazy`, so each route receives its own JavaScript
-and CSS chunks. Leaflet and its stylesheet are imported only when the location
-map approaches the viewport.
+and CSS chunks. The location map is a lazily loaded Google Maps embed, so it
+costs nothing until it scrolls into view.
 
 ## Editing content
 
@@ -118,9 +118,9 @@ automated tests.
 
 ## Map
 
-The location map uses Leaflet with CARTO Voyager tiles. The approved address,
-coordinates, and Google Maps links are defined once in
-`src/data/siteContent.js`.
+The location map is a keyless Google Maps embed centred on the office
+coordinates (no API key required). The approved address, coordinates, and
+Google Maps links are defined once in `src/data/siteContent.js`.
 
 ## Routes
 

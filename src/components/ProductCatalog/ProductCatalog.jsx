@@ -4,7 +4,7 @@ import { categories } from '../../data/siteContent';
 import ProductCard from '../ProductCard/ProductCard';
 import './ProductCatalog.css';
 
-const ALL_CATEGORIES = { slug: 'all', shortLabel: 'All categories' };
+const ALL_CATEGORIES = { slug: 'all', shortLabel: 'All products' };
 
 function ProductCatalog() {
   const [activeCategory, setActiveCategory] = useState('all');

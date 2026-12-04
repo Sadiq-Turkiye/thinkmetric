@@ -148,8 +148,10 @@
     height: 100%;
   }
 
+  /* Portrait crop of a wide photo: bias right so the large turbine (and its
+     full rotor) stays in frame instead of being sliced by the edge. */
   .contact-hero__photo img {
-    object-position: 60% center;
+    object-position: 95% center;
   }
 
   .contact-hero__tint {

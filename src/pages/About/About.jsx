@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Crosshair, Headset, Mountain } from 'lucide-react';
 import SEO from '../../components/SEO/SEO';
 import Reveal from '../../components/Reveal/Reveal';
 import ScrollIndicator from '../../components/ScrollIndicator/ScrollIndicator';
 import { about, pageSeo } from '../../data/siteContent';
 import './About.css';
+
+// Icons for the principles, in order: precision, field reliability, support.
+const PRINCIPLE_ICONS = [Crosshair, Mountain, Headset];
 
 function About() {
   return (
@@ -77,8 +80,16 @@ function About() {
             {about.principles.map((p, i) => (
               <Reveal key={p.title} variant="up" delay={i * 110}>
                 <div className="about-principle">
-                  <span className="mono about-principle__number">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{p.title}</h3>
+                  <div className="about-principle__head">
+                    <span className="about-principle__icon">
+                      {(() => {
+                        const Icon = PRINCIPLE_ICONS[i % PRINCIPLE_ICONS.length];
+                        return <Icon size={22} strokeWidth={1.75} aria-hidden="true" />;
+                      })()}
+                    </span>
+                    <h3>{p.title}</h3>
+                    <span className="mono about-principle__number">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
                   <p>{p.description}</p>
                 </div>
               </Reveal>

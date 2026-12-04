@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import ProductCatalog from './ProductCatalog';
+import { getProductsByCategory, products } from '../../data/products';
 
 describe('ProductCatalog', () => {
   it('filters the catalogue by category', async () => {
@@ -13,9 +14,12 @@ describe('ProductCatalog', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByRole('status')).toHaveTextContent('19 products found');
+    // Counts come from the catalogue so adding a product doesn't break the test.
+    const powerCount = getProductsByCategory('remote-power-supply-systems').length;
+
+    expect(screen.getByRole('status')).toHaveTextContent(`${products.length} products found`);
     await user.click(screen.getByRole('button', { name: 'Power Solutions' }));
-    expect(screen.getByRole('status')).toHaveTextContent('3 products found');
-    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.getByRole('status')).toHaveTextContent(`${powerCount} products found`);
+    expect(screen.getAllByRole('article')).toHaveLength(powerCount);
   });
 });

@@ -1,6 +1,9 @@
 Options -MultiViews
 RewriteEngine On
 
+# Retired product pages -> their replacements.
+RewriteRule ^products/detail/tm-hd-10000c/?$ /products/detail/tm-mhg-3500 [R=301,L]
+
 # Serve real assets and PHP endpoints directly.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
